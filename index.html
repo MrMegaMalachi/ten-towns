@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icewind Dale: Ten-Towns - Player Primer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap>');
+       
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+       
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(to bottom, #112d4e, #3f72af);
+            color: #f9f7f7;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .section {
+            max-width: 800px;
+            margin: 40px auto;
+            background: linear-gradient(to bottom, #dbe2ef 0%, #3f72af 100%);
+            border: 3px solid #a5d6f7;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(173, 216, 230, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+       
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px double #a5d6f7;
+            padding-bottom: 10px;
+        }
+       
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            color: #e0f7fa;
+            letter-spacing: 3px;
+            text-shadow: 0 0 5px #a5d6f7;
+        }
+        .img-placeholder {
+            width: 100%;
+            border: 2px solid #a5d6f7;
+            background: #112d4e;
+            margin: 20px 0;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        .img-placeholder:hover {
+            transform: scale(1.05);
+        }
+        .img-placeholder img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6em;
+            color: #e0f7fa;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid #a5d6f7;
+            text-transform: uppercase;
+            text-shadow: 0 0 3px #a5d6f7;
+        }
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        .town-entry {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            background: rgba(165, 214, 247, 0.15);
+            padding: 15px;
+            border: 1px solid #a5d6f7;
+            align-items: center;
+            flex-wrap: wrap;
+            border-radius: 5px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .town-entry:hover {
+            background: rgba(165, 214, 247, 0.3);
+            transform: translateX(10px);
+        }
+        .town-img-square {
+            width: 140px;
+            height: 140px;
+            border: 2px solid #e0f7fa;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(173, 216, 230, 0.3);
+            background: #112d4e;
+        }
+        .town-img-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 20%; /* Centers focus */
+            transition: transform 0.5s ease;
+        }
+        .town-entry:hover .town-img-square img {
+            transform: scale(1.1);
+        }
+        .town-text {
+            flex: 1;
+            min-width: 200px;
+        }
+        .important-box {
+            background: rgba(173, 216, 230, 0.1);
+            border-left: 4px solid #a5d6f7;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1em;
+            border-radius: 5px;
+        }
+        .footer {
+            text-align: center;
+            padding: 15px 10px;
+            border-top: 1px solid #a5d6f7;
+            font-size: 0.9em;
+            color: #dbe2ef;
+            margin-top: 20px;
+        }
+        ul {
+            margin-left: 25px;
+            line-height: 1.8;
+            list-style-type: square;
+        }
+        ul li {
+            margin-bottom: 10px;
+        }
+        .hidden-audio {
+            display: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #a5d6f7;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: rgba(165, 214, 247, 0.3);
+        }
+    </style>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // Fade-in sections on scroll
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(sec => observer.observe(sec));
+            // Force autoplay of your uploaded track immediately on load
+            const audio = document.getElementById('bg-audio');
+            audio.volume = 0.4; // Gentle volume - adjust if you want louder/softer
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Autoplay was prevented - fallback to play on first click/scroll
+                    const startAudio = () => {
+                        audio.play();
+                        document.removeEventListener('click', startAudio);
+                        document.removeEventListener('touchstart', startAudio);
+                        document.removeEventListener('scroll', startAudio);
+                    };
+                    document.addEventListener('click', startAudio, { once: true });
+                    document.addEventListener('touchstart', startAudio, { once: true });
+                    document.addEventListener('scroll', startAudio, { once: true });
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Your uploaded ambience - plays immediately and loops -->
+    <audio id="bg-audio" class="hidden-audio" loop autoplay>
+        <source src="YOUR_AUDIO_URL" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+    <!-- Section 1 -->
+    <div class="section">
+        <div class="header">
+            <div class="title">Icewind Dale: Ten-Towns</div>
+            <p>An Orientation Guide for Adventurers</p>
+        </div>
+        <div class="img-placeholder">
+            <img src="YOUR_IMAGE_URL_ICEWIND_DALE_BANNER" alt="Campaign Banner">
+        </div>
+        <h2>Welcome to Icewind Dale</h2>
+        <p>North of the Spine of the World and west of the towering Reghed Glacier lies a frigid expanse known as Icewind Dale. This icy land of windswept tundra is home to hardy folk who endure the harsh climate and isolation. Few dare to explore its depths, let alone inhabit it. The region is dominated by three large lakes—Maer Dualdon, Lac Dinneshere, and Redwaters—around which cluster the ten settlements collectively known as Ten-Towns.</p>
+        <h2>The Settlements of Ten-Towns</h2>
+        <p>Ten-Towns is a loose confederation of frontier villages, each with its own speaker and unique character. The settlements rely on fishing knucklehead trout from the lakes, logging in the sparse forests, and mining in the nearby hills. Life here is defined by survival in a harsh, unforgiving environment. The towns are listed below from largest to smallest population.</p>
+        <div class="img-placeholder">
+            <img src="YOUR_IMAGE_URL_TEN_TOWNS_MAP" alt="Ten-Towns Map">
+        </div>
+        <div class="footer">"In the frozen north, only the strong endure."</div>
+    </div>
+    <!-- Section 2 -->
+    <div class="section">
+        <h2>The Ten Settlements</h2>
+        <p>Each town has its own flavor, from the bustling hub of Bryn Shander to the remote outposts on the lakes' shores. Here's a quick reference to the settlements you'll encounter, including overviews, geography, people, key locations, and distances to nearest towns along the roads:</p>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_BRYN_SHANDER_CREST" alt="Bryn Shander Crest"></div>
+            <div class="town-text"><strong>1. Bryn Shander (Largest):</strong> Largest city in Ten-Towns. Geography: Walled, centrally located, and perched on a hill. People: Friendly and diverse craftsmen, traders, and merchants. Locations: Inns, taverns, a large market, church of Ilmater, a grand town hall. Nearest towns: Targos (3 miles), Easthaven (14 miles), Good Mead (10 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_TARGOS_CREST" alt="Targos Crest"></div>
+            <div class="town-text"><strong>2. Targos:</strong> The biggest fishing and shipping industry in the ten-towns. Geography: Walled and defended. When the river isn't frozen, sailors send ships to Luskan to trade. People: Sailors, fishers, and traders. Locations: Town hall, shops, inns, taverns, and trade houses. Nearest towns: Bryn Shander (3 miles), Bremen (15 miles), Termalaine (9 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_EASTHAVEN_CREST" alt="Easthaven Crest"></div>
+            <div class="town-text"><strong>3. Easthaven:</strong> Oldest town, pickpocketing is legal here due to local traditions. Geography: On Lac Dinneshere. People: Fishers, ferryworkers, thieves, and black market merchants. Locations: A town hall, the Easthaven Ferry across Lac Dinneshere, inns & taverns. Nearest towns: Bryn Shander (14 miles), Caer-Dineval (7 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_TERMALAINE_CREST" alt="Termalaine Crest"></div>
+            <div class="town-text"><strong>4. Termalaine:</strong> Most scenic town. Geography: Aesthetic architecture, good view of Kelvin's Cairn, near a gem mine. People: Fishers, gem miners, jewelers, scrimshanders. Locations: Town hall, inns, taverns, and the gem mine. Nearest towns: Lonelywood (15 miles), Caer-Konig (22 miles), Targos (9 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_CAER_KONIG_CREST" alt="Caer-Konig Crest"></div>
+            <div class="town-text"><strong>5. Caer-Konig:</strong> Mountaineering & mushing town. Geography: Near Kelvin's Cairn. People: Mountaineers, travel guides, mushers, and fishers. Locations: Inn, tavern, ruined castle, mountaineering supplies shop, sled dog kennel. Nearest towns: Caer-Dineval (5 miles), Termalaine (22 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_GOOD_MEAD_CREST" alt="Good Mead Crest"></div>
+            <div class="town-text"><strong>6. Good Mead:</strong> Makes and delivers mead to the rest of the towns. Geography: Near a forest and Redwaters lake. People: Beekeepers and mead-brewers. Many people have Chultan ancestry. Locations: Heated greenhouse for bees (Mead Hall), shrine to Tempus. Nearest towns: Bryn Shander (10 miles), Dougan's Hole (4 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_BREMEN_CREST" alt="Bremen Crest"></div>
+            <div class="town-text"><strong>7. Bremen:</strong> Treasure hunting town. Geography: On Maer Dualdon. When not frozen, valuables wash up on the shore often. People: Fishers, prospectors, and treasure hunters. Locations: Five competing taverns and an inn. Nearest towns: Targos (15 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_LONELYWOOD_CREST" alt="Lonelywood Crest"></div>
+            <div class="town-text"><strong>8. Lonelywood:</strong> Forest/logging town. Geography: Surrounded by an evergreen forest and Maer Dualdon. People: Lumberjacks, fishers, scrimshanders, and hunters. Former criminals can find a new life here. Locations: Inn, tavern, scrimshander shop. Nearest towns: Termalaine (15 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_CAER_DINEVAL_CREST" alt="Caer-Dineval Crest"></div>
+            <div class="town-text"><strong>9. Caer-Dineval:</strong> Has a historic castle. Geography: Small and on a lake, depends on the Easthaven Ferry. People: Somewhat unfriendly ferryworkers and fishers. Locations: An inn, tavern, and the Caer (a castle which serves as the town hall). Nearest towns: Easthaven (7 miles), Caer-Konig (5 miles).</div>
+        </div>
+        <div class="town-entry">
+            <div class="town-img-square"><img src="YOUR_IMAGE_URL_DOUGANS_HOLE_CREST" alt="Dougan's Hole Crest"></div>
+            <div class="town-text"><strong>10. Dougan's Hole (Smallest):</strong> Smallest town in Ten-Towns. Geography: On the Redwaters lake. People: Very unfriendly to outsiders. Most people are inbred, many have deformities. Locations: A mysterious triangle of megaliths. Nearest towns: Good Mead (4 miles).</div>
+        </div>
+        <div class="footer">"Ten-Towns: Where the ice meets the will to survive."</div>
+    </div>
+    <!-- Section 3 -->
+    <div class="section">
+        <h2>Life in the Far North</h2>
+        <p>The people of Ten-Towns are tough survivors—fishers, loggers, miners, and traders accustomed to the bitter cold and isolation. Homes are built with steep roofs to shed snow, and folk bundle in layers of wool and fur. The land is unforgiving, with blizzards, avalanches, and frigid waters testing even the hardiest souls. Yet, community bonds run deep, and strangers are often welcomed for their stories and skills.</p>
+        <div class="important-box">
+            <strong>Survival Tip:</strong> Extreme cold demands preparation—cold weather gear is essential, and knowledge of the land (Survival skill) can mean the difference between life and death.
+        </div>
+        <div class="img-placeholder">
+            <img src="YOUR_IMAGE_URL_ICEWIND_DALE_ADVENTURERS" alt="Icewind Dale Adventurers">
+        </div>
+        <h2>Character Questions</h2>
+        <p>As you craft your hero, reflect on these questions to deepen their connection to this frozen realm:</p>
+        <ul>
+            <li><strong>Why have you come to Icewind Dale?</strong> Are you a native enduring the harsh life, a fugitive seeking refuge, or an outlander chasing fortune?</li>
+            <li><strong>How do you handle the cold and isolation?</strong> Do you thrive in the wilderness, or do you seek the warmth of hearths and companionship?</li>
+            <li><strong>What ties you to Ten-Towns?</strong> A family legacy, a lost love, or a quest for hidden treasures in the ice?</li>
+        </ul>
+        <h2>Setting Your Goals</h2>
+        <p>Define what drives your character through the frozen wastes:</p>
+        <ul>
+            <li><strong>Short-term goals</strong> might include surviving a blizzard, catching a prized knucklehead trout, or earning the trust of a town speaker.</li>
+            <li><strong>Medium-term goals</strong> could involve exploring the tundra, forging alliances with Reghed nomads, or uncovering ancient ruins.</li>
+            <li><strong>Long-term goals</strong> may encompass becoming a hero of Ten-Towns, mastering the wilds, or unraveling the mysteries of the north.</li>
+        </ul>
+        <div class="important-box">
+            Goals can shift with the winds—let your story guide their evolution!
+        </div>
+        <div class="important-box">
+            <strong>Character Tip:</strong> The tundra demands resilience. Consider proficiency in <strong>Survival</strong> or <strong>Athletics</strong> to navigate the perils ahead.
+        </div>
+        <div class="footer">"In Icewind Dale, the cold forges legends."</div>
+    </div>
+    <!-- What the Characters Know -->
+    <div class="section">
+        <h2>What You Know: Whispers of the Frozen North</h2>
+        <p>As wanderers of the Realms, your characters bring fragments of lore to this icy frontier. Share these insights as you build your tales:</p>
+        <p><strong>Icewind Dale:</strong> A remote, frozen wilderness north of the Sword Coast, bordered by mountains and glaciers. It's a land of endless tundra, where few venture and fewer thrive.</p>
+        <p><strong>Ten-Towns:</strong> A confederation of ten settlements around three lakes, founded centuries ago. They survive through fishing, trade, and resilience against the elements.</p>
+        <p><strong>Reghed Nomads:</strong> Tribal folk who roam the tundra, following reindeer herds. Proud warriors with ancient traditions, they view Ten-Towners as "tame" but sometimes trade or clash.</p>
+        <p><strong>The Spine of the World:</strong> Towering mountains to the south, home to dwarves, goliaths, and dangers untold. Passes lead to warmer lands like Luskan and Neverwinter.</p>
+        <div class="important-box">
+            <strong>Knucklehead Trout:</strong> The lifeblood of Ten-Towns—prized fish with ivory-like bones, carved into scrimshaw and traded far and wide.
+        </div>
+        <div class="footer">"The north remembers—endure or perish."</div>
+    </div>
+</body>
+</html>
