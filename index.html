@@ -6,13 +6,13 @@
     <title>Icewind Dale: Ten-Towns - Player Primer</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap>');
-       
+      
         * { margin: 0; padding: 0; box-sizing: border-box; }
-       
+      
         body {
             font-family: 'Crimson Text', serif;
             background: linear-gradient(to bottom, #112d4e, #3f72af);
-            color: #f9f7f7;
+            color: #f9f7f7; /* Changed to light color for better readability on blue background */
             padding: 20px;
             overflow-x: hidden;
         }
@@ -32,14 +32,14 @@
             opacity: 1;
             transform: translateY(0);
         }
-       
+      
         .header {
             text-align: center;
             margin-bottom: 20px;
             border-bottom: 3px double #a5d6f7;
             padding-bottom: 10px;
         }
-       
+      
         .title {
             font-family: 'Cinzel', serif;
             font-size: 2.5em;
@@ -77,6 +77,7 @@
             margin-bottom: 15px;
             line-height: 1.8;
             font-size: 1.1em;
+            color: #112d4e; /* Dark text for readability inside sections */
         }
         .town-entry {
             display: flex;
@@ -108,7 +109,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 50% 20%; /* Centers focus */
+            object-position: 50% 20%;
             transition: transform 0.5s ease;
         }
         .town-entry:hover .town-img-square img {
@@ -117,6 +118,7 @@
         .town-text {
             flex: 1;
             min-width: 200px;
+            color: #112d4e;
         }
         .important-box {
             background: rgba(173, 216, 230, 0.1);
@@ -126,6 +128,7 @@
             font-style: italic;
             font-size: 1em;
             border-radius: 5px;
+            color: #112d4e;
         }
         .footer {
             text-align: center;
@@ -139,6 +142,7 @@
             margin-left: 25px;
             line-height: 1.8;
             list-style-type: square;
+            color: #112d4e;
         }
         ul li {
             margin-bottom: 10px;
@@ -146,23 +150,9 @@
         .hidden-audio {
             display: none;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        th, td {
-            border: 1px solid #a5d6f7;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background: rgba(165, 214, 247, 0.3);
-        }
     </style>
     <script>
         window.addEventListener('DOMContentLoaded', () => {
-            // Fade-in sections on scroll
             const sections = document.querySelectorAll('.section');
             const observer = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
@@ -172,29 +162,28 @@
                 });
             }, { threshold: 0.1 });
             sections.forEach(sec => observer.observe(sec));
-            // Force autoplay of your uploaded track immediately on load
             const audio = document.getElementById('bg-audio');
-            audio.volume = 0.4; // Gentle volume - adjust if you want louder/softer
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    // Autoplay was prevented - fallback to play on first click/scroll
-                    const startAudio = () => {
-                        audio.play();
-                        document.removeEventListener('click', startAudio);
-                        document.removeEventListener('touchstart', startAudio);
-                        document.removeEventListener('scroll', startAudio);
-                    };
-                    document.addEventListener('click', startAudio, { once: true });
-                    document.addEventListener('touchstart', startAudio, { once: true });
-                    document.addEventListener('scroll', startAudio, { once: true });
-                });
+            if (audio) {
+                audio.volume = 0.4;
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        const startAudio = () => {
+                            audio.play();
+                            document.removeEventListener('click', startAudio);
+                            document.removeEventListener('touchstart', startAudio);
+                            document.removeEventListener('scroll', startAudio);
+                        };
+                        document.addEventListener('click', startAudio, { once: true });
+                        document.addEventListener('touchstart', startAudio, { once: true });
+                        document.addEventListener('scroll', startAudio, { once: true });
+                    });
+                }
             }
         });
     </script>
 </head>
 <body>
-    <!-- Your uploaded ambience - plays immediately and loops -->
     <audio id="bg-audio" class="hidden-audio" loop autoplay>
         <source src="YOUR_AUDIO_URL" type="audio/mpeg">
         Your browser does not support audio.
@@ -206,14 +195,14 @@
             <p>An Orientation Guide for Adventurers</p>
         </div>
         <div class="img-placeholder">
-            <img src="YOUR_IMAGE_URL_ICEWIND_DALE_BANNER" alt="Campaign Banner">
+            <img src="https://i.postimg.cc/13nfD8g7/1023x550_icewind_dal.jpg" alt="Campaign Banner">
         </div>
         <h2>Welcome to Icewind Dale</h2>
         <p>North of the Spine of the World and west of the towering Reghed Glacier lies a frigid expanse known as Icewind Dale. This icy land of windswept tundra is home to hardy folk who endure the harsh climate and isolation. Few dare to explore its depths, let alone inhabit it. The region is dominated by three large lakes—Maer Dualdon, Lac Dinneshere, and Redwaters—around which cluster the ten settlements collectively known as Ten-Towns.</p>
         <h2>The Settlements of Ten-Towns</h2>
         <p>Ten-Towns is a loose confederation of frontier villages, each with its own speaker and unique character. The settlements rely on fishing knucklehead trout from the lakes, logging in the sparse forests, and mining in the nearby hills. Life here is defined by survival in a harsh, unforgiving environment. The towns are listed below from largest to smallest population.</p>
         <div class="img-placeholder">
-            <img src="YOUR_IMAGE_URL_TEN_TOWNS_MAP" alt="Ten-Towns Map">
+            <img src="https://i.postimg.cc/Z5RDHS4J/Icewind-Dale.jpg" alt="Ten-Towns Map">
         </div>
         <div class="footer">"In the frozen north, only the strong endure."</div>
     </div>
@@ -221,49 +210,57 @@
     <div class="section">
         <h2>The Ten Settlements</h2>
         <p>Each town has its own flavor, from the bustling hub of Bryn Shander to the remote outposts on the lakes' shores. Here's a quick reference to the settlements you'll encounter, including overviews, geography, people, key locations, and distances to nearest towns along the roads:</p>
+        <!-- Town entries remain the same -->
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_BRYN_SHANDER_CREST" alt="Bryn Shander Crest"></div>
-            <div class="town-text"><strong>1. Bryn Shander (Largest):</strong> Largest city in Ten-Towns. Geography: Walled, centrally located, and perched on a hill. People: Friendly and diverse craftsmen, traders, and merchants. Locations: Inns, taverns, a large market, church of Ilmater, a grand town hall. Nearest towns: Targos (3 miles), Easthaven (14 miles), Good Mead (10 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/vBgsNnyB/Bryn_Shander_Heraldry.png" alt="Bryn Shander Crest"></div>
+            <div class="town-text"><strong>1. Bryn Shander (Largest):</strong> Largest city in Ten-Towns. Geography: Walled, centrally located, and perched on a hill. People: Friendly and diverse craftsmen, traders, and merchants. Locations: Inns, taverns, a large market, church of Ilmater, a grand town hall. Nearest towns: Targos (3 miles), Easthaven (13 miles), Good Mead (12 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_TARGOS_CREST" alt="Targos Crest"></div>
-            <div class="town-text"><strong>2. Targos:</strong> The biggest fishing and shipping industry in the ten-towns. Geography: Walled and defended. When the river isn't frozen, sailors send ships to Luskan to trade. People: Sailors, fishers, and traders. Locations: Town hall, shops, inns, taverns, and trade houses. Nearest towns: Bryn Shander (3 miles), Bremen (15 miles), Termalaine (9 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/76GkWz4q/073_01_036_shield_targos.png" alt="Targos Crest"></div>
+            <div class="town-text"><strong>2. Targos:</strong> The biggest fishing and shipping industry in the ten-towns. Geography: Walled and defended. When the river isn't frozen, sailors send ships to Luskan to trade. People: Sailors, fishers, and traders. Locations: Town hall, shops, inns, taverns, and trade houses. Nearest towns: Bryn Shander (3 miles), Bremen (1.5 miles), Termalaine (9 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_EASTHAVEN_CREST" alt="Easthaven Crest"></div>
-            <div class="town-text"><strong>3. Easthaven:</strong> Oldest town, pickpocketing is legal here due to local traditions. Geography: On Lac Dinneshere. People: Fishers, ferryworkers, thieves, and black market merchants. Locations: A town hall, the Easthaven Ferry across Lac Dinneshere, inns & taverns. Nearest towns: Bryn Shander (14 miles), Caer-Dineval (7 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/j2wGMYzb/Easthaven_Heraldry.png" alt="Easthaven Crest"></div>
+            <div class="town-text"><strong>3. Easthaven:</strong> Oldest town, pickpocketing is legal here due to local traditions. Geography: On Lac Dinneshere. People: Fishers, ferryworkers, thieves, and black market merchants. Locations: A town hall, the Easthaven Ferry across Lac Dinneshere, inns & taverns. Nearest towns: Bryn Shander (13 miles), Caer-Dineval (7 miles), Good Mead (9 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_TERMALAINE_CREST" alt="Termalaine Crest"></div>
-            <div class="town-text"><strong>4. Termalaine:</strong> Most scenic town. Geography: Aesthetic architecture, good view of Kelvin's Cairn, near a gem mine. People: Fishers, gem miners, jewelers, scrimshanders. Locations: Town hall, inns, taverns, and the gem mine. Nearest towns: Lonelywood (15 miles), Caer-Konig (22 miles), Targos (9 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/wjQTXDqh/081_01_040_termalaine.png" alt="Termalaine Crest"></div>
+            <div class="town-text"><strong>4. Termalaine:</strong> Most scenic town. Geography: Aesthetic architecture, good view of Kelvin's Cairn, near a gem mine. People: Fishers, gem miners, jewelers, scrimshanders. Locations: Town hall, inns, taverns, and the gem mine. Nearest towns: Lonelywood (1.5 miles), Caer-Konig (27 miles), Targos (9 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_CAER_KONIG_CREST" alt="Caer-Konig Crest"></div>
-            <div class="town-text"><strong>5. Caer-Konig:</strong> Mountaineering & mushing town. Geography: Near Kelvin's Cairn. People: Mountaineers, travel guides, mushers, and fishers. Locations: Inn, tavern, ruined castle, mountaineering supplies shop, sled dog kennel. Nearest towns: Caer-Dineval (5 miles), Termalaine (22 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/mDzs594B/Caer_Konig_Heraldry.png" alt="Caer-Konig Crest"></div>
+            <div class="town-text"><strong>5. Caer-Konig:</strong> Mountaineering & mushing town. Geography: Near Kelvin's Cairn. People: Mountaineers, travel guides, mushers, and fishers. Locations: Inn, tavern, ruined castle, mountaineering supplies shop, sled dog kennel. Nearest towns: Caer-Dineval (5 miles), Termalaine (32 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_GOOD_MEAD_CREST" alt="Good Mead Crest"></div>
-            <div class="town-text"><strong>6. Good Mead:</strong> Makes and delivers mead to the rest of the towns. Geography: Near a forest and Redwaters lake. People: Beekeepers and mead-brewers. Many people have Chultan ancestry. Locations: Heated greenhouse for bees (Mead Hall), shrine to Tempus. Nearest towns: Bryn Shander (10 miles), Dougan's Hole (4 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/0N55crrw/058_01_029_shield_good_mead.png" alt="Good Mead Crest"></div>
+            <div class="town-text"><strong>6. Good Mead:</strong> Makes and delivers mead to the rest of the towns. Geography: Near a forest and Redwaters lake. People: Beekeepers and mead-brewers. Many people have Chultan ancestry. Locations: Heated greenhouse for bees (Mead Hall), shrine to Tempus. Nearest towns: Bryn Shander (12 miles), Dougan's Hole (4 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_BREMEN_CREST" alt="Bremen Crest"></div>
-            <div class="town-text"><strong>7. Bremen:</strong> Treasure hunting town. Geography: On Maer Dualdon. When not frozen, valuables wash up on the shore often. People: Fishers, prospectors, and treasure hunters. Locations: Five competing taverns and an inn. Nearest towns: Targos (15 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/vBcYwjW3/Breman_Heraldry.png" alt="Bremen Crest"></div>
+            <div class="town-text"><strong>7. Bremen:</strong> Treasure hunting town. Geography: On Maer Dualdon. When not frozen, valuables wash up on the shore often. People: Fishers, prospectors, and treasure hunters. Locations: Five competing taverns and an inn. Nearest towns: Targos (1.5 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_LONELYWOOD_CREST" alt="Lonelywood Crest"></div>
-            <div class="town-text"><strong>8. Lonelywood:</strong> Forest/logging town. Geography: Surrounded by an evergreen forest and Maer Dualdon. People: Lumberjacks, fishers, scrimshanders, and hunters. Former criminals can find a new life here. Locations: Inn, tavern, scrimshander shop. Nearest towns: Termalaine (15 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/YqgSSJTX/065_01_032_shield_lonelywood.png" alt="Lonelywood Crest"></div>
+            <div class="town-text"><strong>8. Lonelywood:</strong> Forest/logging town. Geography: Surrounded by an evergreen forest and Maer Dualdon. People: Lumberjacks, fishers, scrimshanders, and hunters. Former criminals can find a new life here. Locations: Inn, tavern, scrimshander shop. Nearest towns: Termalaine (1.5 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_CAER_DINEVAL_CREST" alt="Caer-Dineval Crest"></div>
-            <div class="town-text"><strong>9. Caer-Dineval:</strong> Has a historic castle. Geography: Small and on a lake, depends on the Easthaven Ferry. People: Somewhat unfriendly ferryworkers and fishers. Locations: An inn, tavern, and the Caer (a castle which serves as the town hall). Nearest towns: Easthaven (7 miles), Caer-Konig (5 miles).</div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/Kzk2HTbZ/Caer_Dineval_Heraldry.png" alt="Caer-Dineval Crest"></div>
+            <div class="town-text"><strong>9. Caer-Dineval:</strong> Has a historic castle. Geography: Small and on a lake, depends on the Easthaven Ferry. People: Somewhat unfriendly ferryworkers and fishers. Locations: An inn, tavern, and the Caer (a castle which serves as the town hall). Nearest towns: Easthaven (12 miles), Caer-Konig (5 miles).</div>
         </div>
         <div class="town-entry">
-            <div class="town-img-square"><img src="YOUR_IMAGE_URL_DOUGANS_HOLE_CREST" alt="Dougan's Hole Crest"></div>
+            <div class="town-img-square"><img src="https://i.postimg.cc/gJXWThpd/Dougan_s_Hole_Heraldry.png" alt="Dougan's Hole Crest"></div>
             <div class="town-text"><strong>10. Dougan's Hole (Smallest):</strong> Smallest town in Ten-Towns. Geography: On the Redwaters lake. People: Very unfriendly to outsiders. Most people are inbred, many have deformities. Locations: A mysterious triangle of megaliths. Nearest towns: Good Mead (4 miles).</div>
         </div>
+
+        <h2>Travel Cheat Sheet</h2>
+        <p>Use this map as a quick reference for road distances (in miles) between the towns of Ten-Towns. Perfect for planning overland travel!</p>
+        <div class="img-placeholder">
+            <img src="https://i.postimg.cc/NMgNyqN7/Travel-Cheat-Sheet.jpg" alt="Ten-Towns Travel Distances Cheat Sheet">
+        </div>
+
         <div class="footer">"Ten-Towns: Where the ice meets the will to survive."</div>
     </div>
-    <!-- Section 3 -->
+    <!-- Section 3 and 4 remain unchanged -->
     <div class="section">
         <h2>Life in the Far North</h2>
         <p>The people of Ten-Towns are tough survivors—fishers, loggers, miners, and traders accustomed to the bitter cold and isolation. Homes are built with steep roofs to shed snow, and folk bundle in layers of wool and fur. The land is unforgiving, with blizzards, avalanches, and frigid waters testing even the hardiest souls. Yet, community bonds run deep, and strangers are often welcomed for their stories and skills.</p>
@@ -271,7 +268,7 @@
             <strong>Survival Tip:</strong> Extreme cold demands preparation—cold weather gear is essential, and knowledge of the land (Survival skill) can mean the difference between life and death.
         </div>
         <div class="img-placeholder">
-            <img src="YOUR_IMAGE_URL_ICEWIND_DALE_ADVENTURERS" alt="Icewind Dale Adventurers">
+            <img src="https://i.postimg.cc/Bn4N7G3F/001-00-001.webp" alt="Icewind Dale Adventurers">
         </div>
         <h2>Character Questions</h2>
         <p>As you craft your hero, reflect on these questions to deepen their connection to this frozen realm:</p>
@@ -295,7 +292,6 @@
         </div>
         <div class="footer">"In Icewind Dale, the cold forges legends."</div>
     </div>
-    <!-- What the Characters Know -->
     <div class="section">
         <h2>What You Know: Whispers of the Frozen North</h2>
         <p>As wanderers of the Realms, your characters bring fragments of lore to this icy frontier. Share these insights as you build your tales:</p>
